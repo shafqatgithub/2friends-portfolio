@@ -5,14 +5,17 @@ import { motion } from "framer-motion";
 
 // WhatsApp — digits only, no +
 const WHATSAPP_URL = "https://wa.me/923055815238";
-const CONTACT_EMAIL = "hello@2friends.dev"; // apni email yahan likho
+const CONTACT_EMAIL = "zulqarnainshoukat03@gmail.com"; // apni email
 
 // Scroll fade-in animation
 const fadeIn = {
   initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
+  whileInView: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: "easeOut" as const },
+  },
   viewport: { once: true, margin: "-60px" },
-  transition: { duration: 0.55, ease: "easeOut" },
 };
 
 const navLinks = [
@@ -363,7 +366,12 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
           <p className="text-sm text-gray-500">2Friends © 2025</p>
           <div className="flex gap-8 text-sm text-gray-500">
-            <a href="#" muhammad-shafqat-ali-54a8083a1="transition hover:text-[#7C3AED]">
+            <a
+              href="https://www.linkedin.com/in/muhammad-shafqat-ali-54a8083a1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#7C3AED]"
+            >
               LinkedIn
             </a>
             <a href="#" className="transition hover:text-[#7C3AED]">
