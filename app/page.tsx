@@ -1,19 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, type Transition } from "framer-motion";
 
 // WhatsApp — digits only, no +
 const WHATSAPP_URL = "https://wa.me/923055815238";
 const CONTACT_EMAIL = "zulqarnainshoukat03@gmail.com"; // apni email
 
-// Scroll fade-in animation
+// Scroll fade-in animation (bezier avoids string → Easing type errors on build)
+const fadeTransition: Transition = {
+  duration: 0.6,
+  ease: [0.16, 1, 0.3, 1],
+};
+
 const fadeIn = {
   initial: { opacity: 0, y: 28 },
   whileInView: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: "easeOut" as const },
+    transition: fadeTransition,
   },
   viewport: { once: true, margin: "-60px" },
 };
